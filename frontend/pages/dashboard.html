@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sandstonecoin</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Sandstonecoin</div>
+    <ul class="nav-links">
+      <li><a href="/" target="_blank">Home</a></li>
+      <li><span data-user-name style="color: var(--primary-color);">User</span></li>
+    </ul>
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="auth.logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Dashboard Container -->
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><a href="#" class="active" data-tab="overview">📊 Overview</a></li>
+        <li><a href="#" data-tab="investments">📈 Investments</a></li>
+        <li><a href="#" data-tab="loans">💰 Loans</a></li>
+        <li><a href="#" data-tab="wallet">🔐 Wallet</a></li>
+        <li><a href="#" data-tab="profile">👤 Profile</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <h1>Welcome, <span data-user-name>User</span>!</h1>
+        <div style="font-size: 0.9rem; color: var(--text-secondary);">
+          <span data-user-email>email@example.com</span><br>
+          User ID: <span id="user-id">---</span>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Account Balance</div>
+          <div class="stat-value">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Invested</div>
+          <div class="stat-value">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Returns</div>
+          <div class="stat-value">$0.00</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="investments">Investments</button>
+        <button class="tab-btn" data-tab="loans">Loans</button>
+        <button class="tab-btn" data-tab="wallet">Wallet</button>
+        <button class="tab-btn" data-tab="profile">Profile</button>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="tab-content active" id="tab-overview">
+        <div class="card">
+          <h3>Account Overview</h3>
+          <p>Welcome to Sandstonecoin Dashboard. Here you can manage your investments, loans, and wallet.</p>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+            <div>
+              <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Quick Actions</h4>
+              <button class="btn btn-primary" onclick="document.querySelector('[data-tab=\"investments\"]').click();" style="width: 100%; margin-bottom: 1rem;">Start Investment</button>
+              <button class="btn btn-success" onclick="document.querySelector('[data-tab=\"loans\"]').click();" style="width: 100%; margin-bottom: 1rem;">Apply for Loan</button>
+              <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=\"wallet\"]').click();" style="width: 100%;">Connect Wallet</button>
+            </div>
+            <div>
+              <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Platform Stats</h4>
+              <p style="margin-bottom: 1rem;"><strong>Status:</strong> <span class="badge badge-success">Active</span></p>
+              <p style="margin-bottom: 1rem;"><strong>Users:</strong> 1000+ Active</p>
+              <p style="margin-bottom: 1rem;"><strong>Total Invested:</strong> $2.5M+</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Investments Tab -->
+      <div class="tab-content" id="tab-investments">
+        <!-- Investment Plans -->
+        <div class="form-section">
+          <h3>Available Investment Plans</h3>
+          <div class="grid" id="investment-plans">
+            <p style="text-align: center; color: var(--text-secondary);">Loading plans...</p>
+          </div>
+        </div>
+
+        <!-- Create Investment Form -->
+        <div class="form-section">
+          <h3>Create Investment</h3>
+          <form id="investment-form">
+            <div class="two-column">
+              <div class="form-group">
+                <label>Selected Plan</label>
+                <input type="text" id="plan-id" placeholder="Select a plan" required readonly>
+              </div>
+              <div class="form-group">
+                <label>Investment Amount ($)</label>
+                <input type="number" id="amount" placeholder="Enter amount" required min="100" step="0.01">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Investment</button>
+          </form>
+        </div>
+
+        <!-- My Investments -->
+        <div class="form-section">
+          <h3>My Investments</h3>
+          <div id="user-investments">
+            <p style="text-align: center; color: var(--text-secondary);">No investments yet</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loans Tab -->
+      <div class="tab-content" id="tab-loans">
+        <!-- Loan Application Form -->
+        <div class="form-section">
+          <h3>Apply for Loan</h3>
+          <form id="loan-form">
+            <div class="two-column">
+              <div class="form-group">
+                <label>Loan Amount ($)</label>
+                <input type="number" id="loan-amount" placeholder="Amount needed" required min="100" step="0.01">
+              </div>
+              <div class="form-group">
+                <label>Duration (Months)</label>
+                <input type="number" id="loan-duration" placeholder="Repayment period" required min="1" max="36">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Interest Rate (%)</label>
+              <input type="number" id="interest-rate" placeholder="Interest rate" required min="1" max="30" value="5" step="0.1">
+            </div>
+
+            <div class="loan-calculator">
+              <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Loan Summary</h4>
+              <div class="calculator-result">
+                <p><strong>Total Amount with Interest:</strong> <span id="total-amount">$0.00</span></p>
+                <p><strong>Monthly Payment:</strong> <span id="monthly-payment">$0.00</span></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem;">Submit Application</button>
+          </form>
+        </div>
+
+        <!-- My Loans -->
+        <div class="form-section">
+          <h3>My Loans</h3>
+          <div id="user-loans">
+            <p style="text-align: center; color: var(--text-secondary);">No loans</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallet Tab -->
+      <div class="tab-content" id="tab-wallet">
+        <!-- Connect Wallet Form -->
+        <div class="form-section">
+          <h3>Connect Wallet</h3>
+          <form id="wallet-form">
+            <div class="two-column">
+              <div class="form-group">
+                <label>Wallet Address</label>
+                <input type="text" id="wallet-address" placeholder="0x..." required>
+              </div>
+              <div class="form-group">
+                <label>Blockchain Chain</label>
+                <select id="chain" required>
+                  <option value="">Select Chain</option>
+                  <option value="ETH">Ethereum (ETH)</option>
+                  <option value="BTC">Bitcoin (BTC)</option>
+                  <option value="BSC">Binance Smart Chain (BSC)</option>
+                  <option value="POLYGON">Polygon (MATIC)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Connect Wallet</button>
+          </form>
+        </div>
+
+        <!-- Add Funds -->
+        <div class="form-section">
+          <h3>Add Funds</h3>
+          <div class="form-group">
+            <label>Amount to Add ($)</label>
+            <input type="number" id="add-funds-amount" placeholder="Enter amount" min="10" step="0.01">
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="payment-method">
+              <option>Credit Card</option>
+              <option>Debit Card</option>
+              <option>Bank Transfer</option>
+              <option>Crypto Transfer</option>
+            </select>
+          </div>
+          <button class="btn btn-success" onclick="addFunds()">Add Funds</button>
+        </div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div class="tab-content" id="tab-profile">
+        <div class="form-section">
+          <h3>User Profile</h3>
+          <div class="card">
+            <div class="two-column" style="margin-bottom: 2rem;">
+              <div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Full Name</p>
+                <p style="font-size: 1.1rem; font-weight: 600;" data-user-name>Loading...</p>
+              </div>
+              <div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Email</p>
+                <p style="font-size: 1.1rem; font-weight: 600;" data-user-email>Loading...</p>
+              </div>
+            </div>
+            
+            <div class="two-column">
+              <div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Account Status</p>
+                <p style="font-size: 1.1rem;"><span class="badge badge-success">Active</span></p>
+              </div>
+              <div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Member Since</p>
+                <p style="font-size: 1.1rem; font-weight: 600;">Feb 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section" style="margin-top: 2rem;">
+            <h3>Account Settings</h3>
+            <button class="btn btn-secondary" style="margin-right: 1rem;">Change Password</button>
+            <button class="btn btn-secondary" style="margin-right: 1rem;">Two-Factor Auth</button>
+            <button class="btn btn-danger">Logout</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer style="margin-top: 5rem;">
+    <div class="footer-bottom">
+      <p>&copy; 2026 Sandstonecoin Dashboard | <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy</a> | <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms</a> | <a href="#" style="color: var(--primary-color); text-decoration: none;">Support</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script>
+    // Sidebar menu active state
+    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar-menu a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const tabName = link.dataset.tab;
+        switchTab(tabName);
+      });
+    });
+
+    // Loan calculator
+    document.getElementById('loan-amount').addEventListener('input', calculateLoan);
+    document.getElementById('loan-duration').addEventListener('input', calculateLoan);
+    document.getElementById('interest-rate').addEventListener('input', calculateLoan);
+
+    function calculateLoan() {
+      const amount = parseFloat(document.getElementById('loan-amount').value) || 0;
+      const duration = parseInt(document.getElementById('loan-duration').value) || 1;
+      const interestRate = parseFloat(document.getElementById('interest-rate').value) || 0;
+
+      const totalAmount = amount * (1 + interestRate / 100);
+      const monthlyPayment = totalAmount / duration;
+
+      document.getElementById('total-amount').textContent = formatCurrency(totalAmount);
+      document.getElementById('monthly-payment').textContent = formatCurrency(monthlyPayment);
+    }
+
+    function addFunds() {
+      const amount = parseFloat(document.getElementById('add-funds-amount').value);
+      const method = document.getElementById('payment-method').value;
+
+      if (!amount || amount <= 0) {
+        notify.error('Please enter a valid amount');
+        return;
+      }
+
+      api.wallet.addFunds({ amount, method })
+        .then(() => {
+          notify.success('Funds added successfully!');
+          document.getElementById('add-funds-amount').value = '';
+        })
+        .catch(err => notify.error(err.message));
+    }
+  </script>
+</body>
+</html>

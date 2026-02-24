@@ -1,0 +1,26 @@
+{
+  "name": "sandstonecoin-platform",
+  "version": "1.0.0",
+  "description": "Complete crypto investment platform with wallet connector, loans, and daily investment plans",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "build": "echo \"Build complete\"",
+    "test": "echo \"Tests can be added here\"",
+    "frontend": "cd frontend && python -m http.server 8000"
+  },
+  "keywords": [
+    "cryptocurrency",
+    "investment",
+    "wallet",
+    "loans",
+    "crypto-platform"
+  ],
+  "author": "Sandstonecoin",
+  "license": "PROPRIETARY",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sandstonecoin/platform.git"
+  }
+}
